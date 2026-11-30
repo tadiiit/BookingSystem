@@ -18,13 +18,13 @@ public class EmailService {
         this.mailSenderProvider = mailSenderProvider;
     }
 
-        @Value("${spring.mail.username}")
+        @Value("${spring.mail.username:}")
         private String fromEmail;
 
-        @Value("${app.backend-url}")
+        @Value("${app.backend-url:}")
         private String backendUrl;
 
-        @Value("${app.frontend-url}")
+        @Value("${app.frontend-url:}")
         private String frontendUrl;
 
      /*   public void sendVerificationEmail(String email, String token) {
