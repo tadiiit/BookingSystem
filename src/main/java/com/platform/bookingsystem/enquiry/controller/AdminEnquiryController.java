@@ -13,7 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/admin/enquiries")
-@PreAuthorize("hasAnyRole('STORE_ADMIN', 'ADMIN')")
+@PreAuthorize("hasAnyRole('STORE_ADMIN', 'ADMIN', 'STORE_EMPLOYEE')")
 public class AdminEnquiryController {
 
     private final EnquiryService enquiryService;

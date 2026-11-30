@@ -6,9 +6,11 @@ import com.platform.bookingsystem.auth.service.CustomDetailsService;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -17,8 +19,11 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import static com.platform.bookingsystem.auth.entity.Role.*;
+
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtFilter;
@@ -73,6 +78,8 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
+                        .requestMatchers(HttpMethod.GET, "/").permitAll()
+
                         // Authentication endpoints
                         .requestMatchers(
                                 "/api/auth/register",
@@ -95,10 +102,16 @@ public class SecurityConfig {
 
                         // Admin APIs - ADMIN role required
                         .requestMatchers("/api/admin/**")
-                        .hasAnyRole("ADMIN", "STORE_ADMIN")
+                        .hasAnyRole("ADMIN", "STORE_ADMIN", "STORE_EMPLOYEE")
+
+
 
                         .requestMatchers("/api/platform-admin/**")
-                        .hasRole("ADMIN")
+                        .hasAnyRole("PLATFORM_ADMIN" , "ADMIN")
+
+                        //website
+                        .requestMatchers("/api/websites")
+                        .hasAnyRole("PLATFORM_ADMIN", "STORE_ADMIN")
 
                         // Everything else requires authentication
                         .anyRequest().authenticated()

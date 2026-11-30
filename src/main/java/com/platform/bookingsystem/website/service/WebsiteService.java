@@ -42,10 +42,11 @@ public class WebsiteService {
                         "Owner not found"
                 ));
 
-        if (owner.getRole() != Role.STORE_ADMIN) {
+        if (owner.getRole() == Role.STORE_ADMIN
+                && ! owner.getId().equals(owner.getId())) {
             throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "Selected user is not a STORE_ADMIN"
+                    HttpStatus.FORBIDDEN,
+                    "You can only add a website for your own account"
             );
         }
 

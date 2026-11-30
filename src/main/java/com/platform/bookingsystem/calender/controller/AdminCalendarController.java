@@ -15,7 +15,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/admin")
-@PreAuthorize("hasAnyRole('STORE_ADMIN', 'ADMIN')")
+@PreAuthorize("hasAnyRole('STORE_ADMIN', 'ADMIN', 'STORE_EMPLOYEE')")
 public class AdminCalendarController {
 
     private final CalendarService calendarService;

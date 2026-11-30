@@ -15,7 +15,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/admin/services")
 @RequiredArgsConstructor
-@PreAuthorize("hasAnyRole('STORE_ADMIN', 'ADMIN')")
+@PreAuthorize("hasAnyRole('STORE_ADMIN', 'ADMIN', 'STORE_EMPLOYEE')")
 public class AdminServiceController {
 
     private final AdminServiceService adminService;

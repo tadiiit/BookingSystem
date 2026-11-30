@@ -14,7 +14,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/admin/addons")
-@PreAuthorize("hasAnyRole('STORE_ADMIN', 'ADMIN')")
+@PreAuthorize("hasAnyRole('STORE_ADMIN', 'ADMIN', 'STORE_EMPLOYEE')")
 @RequiredArgsConstructor
 public class AdminAddonController {
 
