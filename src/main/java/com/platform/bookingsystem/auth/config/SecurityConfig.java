@@ -81,14 +81,25 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/").permitAll()
 
                         // Authentication endpoints
+                      //  Store admin authentication endpoint
                         .requestMatchers(
-                                "/api/auth/register",
-                                "/api/auth/login",
-                                "/api/auth/verify-email",
-                                "/api/auth/resend-verification",
-                                "/api/auth/forgot-password",
-                                "/api/auth/reset-password"
-                        ).permitAll()
+                                        "/api/auth/store-admin/register",
+                                        "/api/auth/store-admin/login"
+                                ).permitAll()
+
+                             // Email verification and password reset
+                        .requestMatchers(
+                                        "/api/auth/verify-email",
+                                        "/api/auth/resend-verification",
+                                        "/api/auth/forgot-password",
+                                        "/api/auth/reset-password"
+                                ).permitAll()
+
+                        // Authenticated profile and password change
+                        .requestMatchers(
+                                "/api/auth/store-admin/me",
+                                "/api/auth/change-password"
+                        ).authenticated()
 
                         // Public website APIs
                         .requestMatchers("/api/public/**").permitAll()
@@ -96,9 +107,6 @@ public class SecurityConfig {
                         // Normal/customer APIs - no login required
                         .requestMatchers("/api/customer/**").permitAll()
 
-                        // Password change requires login
-                        .requestMatchers("/api/auth/change-password")
-                        .authenticated()
 
                         // Admin APIs - ADMIN role required
                         .requestMatchers("/api/admin/**")
