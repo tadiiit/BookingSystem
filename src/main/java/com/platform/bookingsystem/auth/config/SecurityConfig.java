@@ -3,6 +3,7 @@ package com.platform.bookingsystem.auth.config;
 
 import com.platform.bookingsystem.auth.security.JwtAuthenticationFilter;
 import com.platform.bookingsystem.auth.service.CustomDetailsService;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,6 +19,11 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.List;
 
 import static com.platform.bookingsystem.auth.entity.Role.*;
 
@@ -29,12 +35,85 @@ public class SecurityConfig {
     private final JwtAuthenticationFilter jwtFilter;
     private final CustomDetailsService customDetailsService;
 
+    @Value("${app.frontend-url}")
+    private String frontendUrl;
+
+
+    @Value("${app.client-url1}")
+    private String clientUrl1;
+
+    @Value("${app.client-url2}")
+    private String clientUrl2;
+
+    @Value("${app.client-url3}")
+    private String clientUrl3;
+
+    @Value("${app.client-url4}")
+    private String clientUrl4;
+
+    @Value("${app.client-url5}")
+    private String clientUrl5;
+
+    @Value("${app.client-url6}")
+    private String clientUrl6;
+
+    @Value("${app.client-url7}")
+    private String clientUrl7;
+
+    @Value("${app.client-url8}")
+    private String clientUrl8;
+
+    @Value("${app.client-url9}")
+    private String clientUrl9;
+
+    @Value("${app.client-url10}")
+    private String clientUrl10;
+
     public SecurityConfig(
             JwtAuthenticationFilter jwtFilter,
             CustomDetailsService customDetailsService
     ) {
         this.jwtFilter = jwtFilter;
         this.customDetailsService = customDetailsService;
+    }
+
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+
+        CorsConfiguration configuration = new CorsConfiguration();
+
+        configuration.setAllowedOrigins(List.of(
+                frontendUrl,
+                clientUrl1,
+                clientUrl2,
+                clientUrl3,
+                clientUrl4,
+                clientUrl5,
+                clientUrl6,
+                clientUrl7,
+                clientUrl8,
+                clientUrl9,
+                clientUrl10
+        ));
+
+        configuration.setAllowedMethods(
+                List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
+        );
+
+        configuration.setAllowedHeaders(List.of(
+                "Authorization",
+                "Content-Type",
+                "Accept",
+                "X-API-KEY"
+        ));
+        configuration.setAllowCredentials(true);
+
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
+
+        source.registerCorsConfiguration("/**", configuration);
+
+        return source;
     }
 
     @Bean
@@ -66,6 +145,7 @@ public class SecurityConfig {
     ) throws Exception {
 
         http
+                .cors(cors -> {})
                 .csrf(csrf -> csrf.disable())
 
                 .sessionManagement(session ->
